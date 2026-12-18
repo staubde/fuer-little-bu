@@ -1,0 +1,15 @@
+# Local-only helper & unused files
+start-server.ps1
+photos/
+.DS_Store
+Thumbs.db
+
+# Unused legacy sprites
+assets/sprites/bigbu_pass.png
+assets/sprites/bigbu_walk1.png
+assets/sprites/bigbu_walk2.png
+assets/sprites/littlebu_pass.png
+assets/sprites/littlebu_walk1.png
+assets/sprites/littlebu_walk2.png
+assets/sprites/cake_0.png
+assets/sprites/cake_1.png

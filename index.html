@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#181224">
+
+  <!-- Spoilerfreie WhatsApp / Link-Vorschau -->
+  <title>Für Little Bu 💌</title>
+  <meta name="description" content="Eine kleine Geburtstags-Geschichte von Big Bu ✨">
+  <meta property="og:url" content="https://staubde.github.io/fuer-little-bu/">
+  <meta property="og:title" content="Für Little Bu 💌">
+  <meta property="og:description" content="Eine kleine Geburtstags-Geschichte von Big Bu (mit den Quakos 🐾)">
+  <meta property="og:image" content="https://staubde.github.io/fuer-little-bu/assets/og-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:type" content="website">
+
+  <!-- Gemütliche Pixel- & Leseschrift mit sauberem Offline-Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="phone-shell">
+    <!-- Globaler Ton-Schalter (erscheint nach Start) -->
+    <button id="mute-btn" class="icon-btn mute-btn hidden" type="button" aria-label="Ton ausschalten">🔊</button>
+
+    <!-- Sanfter Szenen-Überblendvorhang -->
+    <div id="scene-fade" class="scene-fade" aria-hidden="true"></div>
+
+    <!-- ===================================================== -->
+    <!-- 1. STARTSCREEN / TEASER                               -->
+    <!-- ===================================================== -->
+    <section id="cover-screen" class="screen cover-screen">
+      <div class="cover-bg"></div>
+      <div class="cover-vignette"></div>
+      <canvas id="cover-decor-canvas" class="cover-decor-canvas" width="720" height="1280" aria-hidden="true"></canvas>
+
+      <div class="cover-content">
+        <span id="cover-badge" class="cover-recipient">Für Little Bu</span>
+        <h1 id="cover-title" class="cover-title">Alles Gute zum<br>Geburtstag!</h1>
+        <p id="cover-subtitle" class="cover-subtitle">Dein Big Bu · Mit ganz viel Liebe und den Quakos</p>
+
+        <button id="start-btn" class="primary-btn pulse-btn" type="button" disabled>
+          Öffnen
+        </button>
+        <p id="loading-hint" class="tiny-hint">Lade Pixel-Welt…</p>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 2. INTERAKTIVE 9:16 PIXEL-STORY                       -->
+    <!-- ===================================================== -->
+    <section id="story-screen" class="screen story-screen hidden">
+      <!-- TikTok / Story Progress Header -->
+      <header class="story-header">
+        <div id="progress-bars" class="progress-bars" aria-hidden="true"></div>
+        <div class="story-meta-row">
+          <span id="chapter-label" class="chapter-pill">Kapitel 1</span>
+          <div class="nav-arrows">
+            <button id="prev-btn" class="nav-mini-btn" type="button" aria-label="Vorherige Szene">‹</button>
+            <button id="next-btn" class="nav-mini-btn" type="button" aria-label="Nächste Szene">›</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Haupt-Pixel-Art-Bühne (720x1280 = 2x HiDPI für exaktes 9:16) -->
+      <canvas id="story-canvas" width="720" height="1280"></canvas>
+
+      <!-- Unterer RPG-Dialog + Tipp-Aktion -->
+      <div class="dialogue-dock">
+        <button id="action-btn" class="action-btn hidden" type="button"></button>
+        <div class="dialogue-box" role="status" aria-live="polite">
+          <div id="dialogue-speaker" class="dialogue-speaker"></div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 3. FINALE: GEBURTSTAGS-GUTSCHEIN & POLAROID-GALERIE   -->
+    <!-- ===================================================== -->
+    <section id="finale-screen" class="screen finale-screen hidden">
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+      <div class="finale-scroll">
+        <!-- Animiertes Pixel-Familienbild (Big Bu, Little Bu & 3 Quakos) -->
+        <div class="finale-banner-wrap">
+          <canvas id="finale-banner-canvas" width="616" height="296"></canvas>
+        </div>
+
+        <p id="finale-eyebrow" class="pixel-badge finale-eyebrow">ALLES GUTE ZUM GEBURTSTAG</p>
+        <h2 id="finale-headline" class="finale-headline">Happy Birthday,<br>Little Bu! 💛</h2>
+
+        <!-- Gutschein-Karte -->
+        <article class="voucher-card">
+          <div class="voucher-top">
+            <span class="voucher-tag">GUTSCHEIN</span>
+            <h3 id="voucher-title" class="voucher-title">Jordan's Untermühle</h3>
+            <p id="voucher-location" class="voucher-location">Köngernheim · Rheinhessen</p>
+          </div>
+
+          <div class="voucher-divider" aria-hidden="true"></div>
+
+          <div class="voucher-body">
+            <div class="voucher-date-pill">
+              <span>🗓️</span>
+              <strong id="voucher-date">05. – 07.02.2026</strong>
+            </div>
+            <p id="voucher-subtitle" class="voucher-subtitle">2 Nächte nur für uns zwei</p>
+            <ul id="voucher-highlights" class="voucher-highlights"></ul>
+          </div>
+        </article>
+
+        <!-- Persönliche Nachricht -->
+        <blockquote id="finale-note" class="love-note"></blockquote>
+
+        <button id="replay-btn" class="secondary-btn" type="button">Nochmal anschauen ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
